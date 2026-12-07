@@ -1,13 +1,18 @@
-class AgentSwitchHandler:
-    def __init__(self, crew_service_instance=None):
+
+
+class AgentSwitchHandler():
+    def __init__(self,crew_service_instance=None):
+        super().__init__()
         self.crew_service_instance = crew_service_instance
 
-    def task_callback(self, step_output):
+
+    def task_callback(self,step_output):
+        message = "SWITCH: TASK COMPLETED"
         agent_name = step_output.agent.strip().lower()
-        if agent_name == "business analyst":
-            msg = "SWITCH: Expereinced Developer"
-        elif agent_name == "expereinced developer":
-            msg = "SWITCH: Project Manager"
-        else:
-            msg = "SWITCH: TASK COMPLETED"
-        self.crew_service_instance.send_outbound({"type": "message", "message": msg})
+        print(f"AgentSwitchHandler: task_callback called with step_output:{agent_name}")
+        match agent_name:
+            case "business analyst":
+                message = "SWITCH: Experienced Developer"
+            case "expereinced developer":
+                message = "SWITCH: Project Manager"
+        self.crew_service_instance.send_message(message=message)
